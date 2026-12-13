@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Общая интерактивная карта интересных мест Воронежа.">
+  <title>Наш Воронеж — общая карта</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Наш Воронеж — главная"><span class="brand-mark">В</span><span><b>Наш Воронеж</b><small>Карта мест и впечатлений</small></span></a>
+    <div class="top-actions"><span id="connection" class="connection"><i></i> Подключение…</span><button id="addTop" class="primary"><span>＋</span> Добавить место</button></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="intro"><p class="eyebrow">ОБЩАЯ КАРТА ДРУЗЕЙ</p><h1>Места, которые<br>стоит запомнить.</h1><p>Отмечайте любимые точки Воронежа, делитесь находками и сохраняйте места для будущих встреч.</p></div>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти место или описание…"></label>
+      <div class="section-head"><b>Категории</b><button id="clearFilter" class="text-button">Сбросить</button></div>
+      <div id="filters" class="filters"></div>
+      <div class="places-head"><div><b>Места на карте</b><small id="count">0 мест</small></div><select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option></select></div>
+      <div id="placeList" class="place-list"><div class="empty-list">Загружаем места…</div></div>
+      <div class="sidebar-foot"><span class="tiny-dot"></span><span>Одна карта для всей компании</span></div>
+    </aside>
+    <section class="map-wrap"><div id="map"></div><div class="map-hint"><span class="hint-icon">＋</span><span><b>Нажми на карту</b><small>чтобы добавить новую точку</small></span></div><button id="locate" class="map-control" title="Моё местоположение" aria-label="Моё местоположение">◎</button><div class="map-credit">Карта © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></div></section>
+  </main>
+  <dialog id="placeDialog" class="dialog"><form id="placeForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">НОВАЯ ТОЧКА</p><h2>Добавить место</h2></div><button type="button" class="close" id="closeDialog" aria-label="Закрыть">×</button></div><p class="dialog-note">Точка будет видна всем, у кого есть ссылка на карту.</p><label class="field">Название места<input id="placeName" maxlength="80" required placeholder="Например, красивый вид на водохранилище"></label><label class="field">Категория<select id="placeCategory" required></select></label><label class="field">Кто добавил <input id="placeAuthor" maxlength="32" placeholder="Твоё имя или ник (необязательно)"></label><label class="field">Описание<textarea id="placeDescription" maxlength="500" rows="3" placeholder="Что здесь интересного? Что стоит знать друзьям?"></textarea></label><label class="field">Ссылка на фото <span class="optional">необязательно</span><input id="placePhoto" type="url" placeholder="https://…"></label><div class="coords" id="coordsText">Координаты не выбраны</div><div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Отмена</button><button type="submit" class="primary" id="savePlace">Сохранить точку</button></div><p id="formError" class="form-error" role="alert"></p></form></dialog>
+  <dialog id="infoDialog" class="dialog info-dialog"><div class="dialog-head"><div><p class="eyebrow">ТОЧКА НА КАРТЕ</p><h2 id="infoTitle"></h2></div><button type="button" class="close" id="closeInfo" aria-label="Закрыть">×</button></div><div id="infoContent"></div><div class="dialog-actions"><button type="button" class="danger" id="deletePlace">Удалить точку</button><button type="button" class="secondary" id="closeInfoBottom">Закрыть</button></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyl9NV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
